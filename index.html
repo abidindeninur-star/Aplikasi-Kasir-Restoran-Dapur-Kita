@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dapur Kita | Restaurant POS</title>
+<style>
+:root{--navy:#142742;--navy2:#1c3555;--gold:#d5a644;--bg:#f3f5f8;--ink:#1d2939;--muted:#718096;--line:#e1e6ed;--white:#fff;--green:#23845f;--red:#bd4545}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:flex}.sidebar{width:235px;background:var(--navy);color:white;padding:22px 14px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{padding:8px 12px 28px}.brand-mark{color:var(--gold);font-size:23px;font-weight:800;letter-spacing:.4px}.brand small{display:block;color:#bdc9d8;font-size:11px;margin-top:5px;letter-spacing:1.2px}
+.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#dce4ee;text-align:left;padding:13px 14px;border-radius:9px;font-weight:600;font-size:14px}.nav button:hover,.nav button.active{background:#254365;color:#fff}.nav .ico{display:inline-block;width:25px;color:var(--gold)}
+.side-foot{margin-top:auto;padding:18px 12px 5px;color:#aab8ca;font-size:11px;line-height:1.5}
+.main{flex:1;min-width:0}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:4}
+.topbar h1{font-size:20px;margin:0;color:var(--navy)}.top-meta{font-size:12px;color:var(--muted)}.content{max-width:1450px;margin:0 auto;padding:25px 30px 38px}
+.page{display:none}.page.active{display:block}.welcome{background:linear-gradient(115deg,var(--navy),#294b70);color:#fff;border-radius:16px;padding:27px 30px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.welcome h2{margin:0 0 7px;font-size:24px}.welcome p{margin:0;color:#d4deea;font-size:14px}.welcome .welcome-icon{font-size:48px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}.stat,.panel,.menu-card{background:#fff;border:1px solid var(--line);border-radius:13px}.stat{padding:19px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;color:var(--navy);font-size:24px;margin-top:8px}
+.section-title{font-size:17px;color:var(--navy);margin:0 0 14px}.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.quick button{border:1px solid var(--line);background:#fff;border-radius:12px;text-align:left;padding:19px;color:var(--ink)}.quick button:hover{border-color:var(--gold);transform:translateY(-1px)}.quick b{display:block;color:var(--navy);margin:7px 0 4px}.quick small{color:var(--muted)}
+.transaction-head{display:grid;grid-template-columns:1.5fr .7fr;gap:14px;margin-bottom:17px}.panel{padding:18px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:7px}.field input{width:100%;border:1px solid #cbd4df;border-radius:7px;padding:10px 11px;outline:none}.field input:focus{border-color:#6385ad;box-shadow:0 0 0 3px #e9eff7}
+.tx-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);gap:17px;align-items:start}.menu-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.menu-toolbar h3,.cart h3{margin:0;color:var(--navy);font-size:17px}.search{max-width:220px}.search input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.menu-card{padding:15px;display:flex;gap:12px;align-items:center}.food-icon{width:55px;height:55px;border-radius:12px;background:#f4f1e9;display:grid;place-items:center;font-size:28px;flex-shrink:0}.menu-info{min-width:0;flex:1}.menu-info b{display:block;font-size:14px;color:var(--navy)}.menu-info small{display:block;color:var(--muted);font-size:12px;margin-top:5px}.price{font-weight:700;color:#986e17;font-size:13px;margin-top:6px}.add{border:0;background:var(--navy);color:white;padding:8px 11px;border-radius:7px;font-size:12px;font-weight:700;margin-top:9px}.add:hover,.primary:hover{background:#294b70}
+.cart{position:sticky;top:88px}.cart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.cart-count{background:#edf2f7;color:var(--navy);padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.cart-table-wrap{overflow-x:auto}.cart-table{width:100%;border-collapse:collapse;font-size:12px}.cart-table th{text-align:left;background:#f3f5f8;color:#536273;padding:10px 7px;font-weight:700}.cart-table td{padding:11px 7px;border-bottom:1px solid var(--line);vertical-align:middle}.qty{display:flex;align-items:center;gap:6px}.qty button{width:23px;height:23px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--navy)}.remove{border:0;background:none;color:var(--red);font-size:17px;padding:2px 5px}.empty{text-align:center;color:var(--muted);padding:30px 5px;font-size:13px}.cart-actions{display:flex;gap:8px;margin-top:12px}.secondary,.danger{border:1px solid var(--line);background:#f7f9fb;color:var(--navy);padding:9px 12px;border-radius:7px;font-size:12px;font-weight:700}.danger{color:var(--red)}
+.payment{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}.total-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.total-line span{color:var(--muted);font-size:13px}.total-line strong{font-size:21px;color:var(--navy)}.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.change{display:flex;justify-content:space-between;align-items:center;margin:13px 0}.change span{color:var(--muted);font-size:13px}.change strong{color:var(--green);font-size:19px}.primary{width:100%;border:0;border-radius:8px;background:var(--navy);color:white;padding:12px 14px;font-weight:700;margin-top:5px}
+.menu-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.catalog-card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;gap:13px}.catalog-card .food-icon{width:60px;height:60px}.catalog-card h3{font-size:15px;margin:1px 0 5px;color:var(--navy)}.catalog-card p{font-size:12px;color:var(--muted);margin:0}.catalog-card strong{display:block;color:#986e17;margin-top:8px;font-size:13px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.about-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px}.about-card h3{color:var(--navy);margin:0 0 10px}.about-card p,.about-card li{font-size:14px;line-height:1.7;color:#596779}.about-card ul{padding-left:20px}
+.notice{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;font-size:12px}.notice.error{display:block;background:#fff0f0;color:#a63232}.notice.ok{display:block;background:#eaf7f0;color:#1e704f}
+.modal-backdrop{position:fixed;inset:0;background:#0d1b2acc;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:15px;width:min(480px,100%);padding:24px;box-shadow:0 20px 60px #0003}.modal h2{margin:0 0 5px;color:var(--navy)}.modal .sub{font-size:13px;color:var(--muted);margin:0 0 17px}.receipt-row{display:flex;justify-content:space-between;gap:15px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.receipt-total{font-size:17px;font-weight:800;color:var(--navy)}.modal-actions{display:flex;gap:8px;margin-top:18px}.modal-actions button{flex:1}
+.mobile-menu{display:none;border:0;background:#edf1f6;color:var(--navy);border-radius:7px;padding:8px 10px}
+@media(max-width:1050px){.tx-layout{grid-template-columns:1fr}.cart{position:static}.menu-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.sidebar{position:fixed;left:-250px;top:0;bottom:0;z-index:8;transition:left .2s;width:235px}.sidebar.open{left:0}.main{width:100%}.mobile-menu{display:block}.topbar{padding:0 15px;height:60px}.topbar h1{font-size:17px}.top-meta{display:none}.content{padding:16px}.welcome{padding:21px}.welcome h2{font-size:20px}.stats{grid-template-columns:1fr}.quick{grid-template-columns:1fr}.transaction-head{grid-template-columns:1fr 1fr}.menu-grid{grid-template-columns:1fr}.menu-toolbar{align-items:flex-start;flex-direction:column}.search{max-width:none;width:100%}.menu-list{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}.cart{padding:13px}.pay-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.transaction-head{grid-template-columns:1fr}.menu-card{align-items:flex-start}.food-icon{width:45px;height:45px;font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">◆ DAPUR KITA</div><small>RESTAURANT POS</small></div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="transaksi"><span class="ico">▣</span>Transaksi</button>
+    <button data-page="menu"><span class="ico">☷</span>Daftar Menu</button>
+    <button data-page="tentang"><span class="ico">ⓘ</span>Tentang</button>
+  </nav>
+  <div class="side-foot">PROJECT UTS<br>Pemrograman Visual<br>Universitas Siber Asia</div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="mobileMenu">☰</button><h1 id="pageTitle">Dashboard</h1></div><div class="top-meta">APLIKASI KASIR RESTORAN MODERN</div></header>
+<div class="content">
+<section class="page active" id="dashboard">
+  <div class="welcome"><div><h2>Selamat datang di Dapur Kita</h2><p>Sistem pencatatan pesanan dan pembayaran restoran.</p></div><div class="welcome-icon">🍽️</div></div>
+  <div class="stats">
+    <div class="stat"><span>Jumlah pilihan menu</span><strong id="statMenu">8</strong></div>
+    <div class="stat"><span>Item dalam keranjang</span><strong id="statCart">0</strong></div>
+    <div class="stat"><span>Total pesanan saat ini</span><strong id="statTotal">Rp0</strong></div>
+  </div>
+  <h2 class="section-title">Menu Utama</h2>
+  <div class="quick">
+    <button data-go="transaksi"><span style="font-size:23px">🧾</span><b>Transaksi</b><small>Mulai pemesanan dan pembayaran.</small></button>
+    <button data-go="menu"><span style="font-size:23px">🍜</span><b>Daftar Menu</b><small>Lihat pilihan makanan dan minuman.</small></button>
+    <button data-go="tentang"><span style="font-size:23px">ℹ️</span><b>Tentang Aplikasi</b><small>Informasi project Dapur Kita.</small></button>
+  </div>
+</section>
+
+<section class="page" id="transaksi">
+  <div class="transaction-head">
+    <div class="panel field"><label for="customer">NAMA PELANGGAN</label><input id="customer" placeholder="Masukkan nama pelanggan"></div>
+    <div class="panel field"><label for="orderQty">JUMLAH</label><input id="orderQty" type="number" min="1" max="99" value="1"></div>
+  </div>
+  <div class="tx-layout">
+    <div class="panel">
+      <div class="menu-toolbar"><h3>Pilih Menu</h3><div class="search"><input id="menuSearch" placeholder="Cari menu..."></div></div>
+      <div class="menu-grid" id="transactionMenu"></div>
+    </div>
+    <div class="panel cart">
+      <div class="cart-head"><h3>Keranjang Pesanan</h3><span class="cart-count" id="cartCount">0 item</span></div>
+      <div class="cart-table-wrap"><table class="cart-table"><thead><tr><th>Menu</th><th>Harga</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead><tbody id="cartBody"></tbody></table></div>
+      <div class="empty" id="emptyCart">Keranjang masih kosong.<br>Pilih menu untuk memulai pesanan.</div>
+      <div class="cart-actions"><button class="secondary" id="removeLast">Hapus pilihan</button><button class="danger" id="clearCart">Kosongkan</button></div>
+      <div class="payment">
+        <div class="total-line"><span>Total pembayaran</span><strong id="total">Rp0</strong></div>
+        <div class="pay-grid">
+          <div class="field"><label for="paid">UANG DITERIMA (Rp)</label><input id="paid" type="number" min="0" placeholder="Contoh: 200000"></div>
+          <div class="field"><label>KEMBALIAN</label><input id="change" value="Rp0" readonly></div>
+        </div>
+        <div id="notice" class="notice"></div>
+        <button class="primary" id="finish">Selesaikan Transaksi</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="menu">
+  <h2 class="section-title">Daftar Menu Dapur Kita</h2>
+  <p style="margin:-5px 0 17px;color:var(--muted);font-size:13px">Pilihan makanan dan minuman beserta harga.</p>
+  <div class="menu-list" id="catalog"></div>
+</section>
+
+<section class="page" id="tentang">
+  <div class="welcome"><div><h2>Dapur Kita – Restaurant POS</h2><p>Aplikasi kasir restoran modern berbasis web.</p></div><div class="welcome-icon">◆</div></div>
+  <div class="about-grid">
+    <div class="about-card"><h3>Deskripsi Project</h3><p>Dapur Kita merupakan project aplikasi kasir restoran untuk membantu pencatatan pesanan, perhitungan total belanja, pembayaran, dan kembalian. Versi web ini dibuat agar demonstrasi aplikasi dapat dibuka melalui browser.</p></div>
+    <div class="about-card"><h3>Teknologi</h3><ul><li>HTML untuk struktur halaman.</li><li>CSS untuk tampilan responsif.</li><li>JavaScript untuk interaksi dan perhitungan transaksi.</li></ul></div>
+    <div class="about-card"><h3>Fitur</h3><ul><li>Navigasi Dashboard, Transaksi, Daftar Menu, dan Tentang.</li><li>Katalog menu dan keranjang pesanan.</li><li>Perhitungan subtotal, total, pembayaran, dan kembalian.</li><li>Validasi transaksi dan ringkasan pembayaran.</li></ul></div>
+    <div class="about-card"><h3>Informasi Project</h3><p><b>Nama project:</b> Aplikasi Kasir Restoran Modern – Dapur Kita<br><b>Mata kuliah:</b> Pemrograman Visual<br><b>Program studi:</b> Informatika<br><b>Universitas:</b> Universitas Siber Asia</p></div>
+  </div>
+</section>
+</div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="receiptModal">
+  <div class="modal">
+    <div style="text-align:center;font-size:32px">✓</div>
+    <h2 style="text-align:center">Transaksi Berhasil</h2>
+    <p class="sub" style="text-align:center">Terima kasih telah berbelanja di Dapur Kita.</p>
+    <div id="receiptContent"></div>
+    <div class="modal-actions"><button class="secondary" id="closeReceipt">Tutup</button><button class="primary" id="printReceipt" style="margin:0">Cetak / Simpan</button></div>
+  </div>
+</div>
+<script>
+const menus=[
+ {id:1,name:"Nasi Goreng",price:18000,category:"Makanan",icon:"🍛"},
+ {id:2,name:"Mie Goreng",price:16000,category:"Makanan",icon:"🍜"},
+ {id:3,name:"Ayam Geprek",price:22000,category:"Makanan",icon:"🍗"},
+ {id:4,name:"Soto Ayam",price:20000,category:"Makanan",icon:"🍲"},
+ {id:5,name:"Kopi",price:7000,category:"Minuman",icon:"☕"},
+ {id:6,name:"Jus Jeruk",price:8000,category:"Minuman",icon:"🍊"},
+ {id:7,name:"Es Teh",price:5000,category:"Minuman",icon:"🧋"},
+ {id:8,name:"Air Mineral",price:4000,category:"Minuman",icon:"💧"}
+];
+let cart=[];
+const rupiah=n=>"Rp"+Number(n).toLocaleString("id-ID");
+const $=id=>document.getElementById(id);
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ $("pageTitle").textContent={dashboard:"Dashboard",transaksi:"Transaksi",menu:"Daftar Menu",tentang:"Tentang"}[name];
+ $("sidebar").classList.remove("open");
+ if(name==="transaksi") renderMenus();
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+$("mobileMenu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+function renderMenus(){
+ const q=($("menuSearch").value||"").toLowerCase();
+ $("transactionMenu").innerHTML=menus.filter(m=>m.name.toLowerCase().includes(q)).map(m=>`
+ <div class="menu-card"><div class="food-icon">${m.icon}</div><div class="menu-info"><b>${m.name}</b><small>${m.category}</small><div class="price">${rupiah(m.price)}</div><button class="add" data-add="${m.id}">+ Tambah</button></div></div>`).join("");
+ document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addMenu(Number(b.dataset.add))));
+}
+function addMenu(id){
+ const m=menus.find(x=>x.id===id),qty=Math.max(1,Math.min(99,Number($("orderQty").value)||1));
+ const existing=cart.find(x=>x.id===id);
+ if(existing)existing.qty=Math.min(99,existing.qty+qty);else cart.push({...m,qty});
+ renderCart();
+}
+function total(){return cart.reduce((sum,m)=>sum+m.price*m.qty,0)}
+function renderCart(){
+ $("cartBody").innerHTML=cart.map(m=>`<tr><td><b>${m.name}</b></td><td>${rupiah(m.price)}</td><td><div class="qty"><button data-minus="${m.id}">−</button><b>${m.qty}</b><button data-plus="${m.id}">+</button></div></td><td>${rupiah(m.price*m.qty)}</td><td><button class="remove" title="Hapus item" data-remove="${m.id}">×</button></td></tr>`).join("");
+ $("emptyCart").style.display=cart.length?"none":"block";
+ $("cartCount").textContent=cart.reduce((s,m)=>s+m.qty,0)+" item";
+ $("total").textContent=rupiah(total());
+ const paid=Number($("paid").value)||0;
+ $("change").value=rupiah(Math.max(0,paid-total()));
+ $("statCart").textContent=cart.reduce((s,m)=>s+m.qty,0);
+ $("statTotal").textContent=rupiah(total());
+ document.querySelectorAll("[data-minus]").forEach(b=>b.addEventListener("click",()=>changeQty(Number(b.dataset.minus),-1)));
+ document.querySelectorAll("[data-plus]").forEach(b=>b.addEventListener("click",()=>changeQty(Number(b.dataset.plus),1)));
+ document.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{cart=cart.filter(m=>m.id!==Number(b.dataset.remove));renderCart()}));
+}
+function changeQty(id,delta){const item=cart.find(m=>m.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(m=>m.id!==id);renderCart()}
+$("menuSearch").addEventListener("input",renderMenus);
+$("paid").addEventListener("input",renderCart);
+$("clearCart").addEventListener("click",()=>{cart=[];renderCart();hideNotice()});
+$("removeLast").addEventListener("click",()=>{if(cart.length)cart.pop();renderCart();hideNotice()});
+function hideNotice(){$("notice").className="notice";$("notice").textContent=""}
+function notice(msg,type){$("notice").className="notice "+type;$("notice").textContent=msg}
+$("finish").addEventListener("click",()=>{
+ const customer=$("customer").value.trim(),paid=Number($("paid").value)||0,grand=total();
+ if(!customer){notice("Nama pelanggan harus diisi terlebih dahulu.","error");$("customer").focus();return}
+ if(!cart.length){notice("Keranjang pesanan masih kosong.","error");return}
+ if(paid<grand){notice("Uang pembayaran belum mencukupi total transaksi.","error");return}
+ const date=new Date().toLocaleString("id-ID");
+ $("receiptContent").innerHTML=`<div class="receipt-row"><span>Pelanggan</span><b>${escapeHtml(customer)}</b></div><div class="receipt-row"><span>Tanggal</span><b>${date}</b></div>`+
+ cart.map(m=>`<div class="receipt-row"><span>${m.name} × ${m.qty}</span><b>${rupiah(m.price*m.qty)}</b></div>`).join("")+
+ `<div class="receipt-row receipt-total"><span>Total</span><b>${rupiah(grand)}</b></div><div class="receipt-row"><span>Uang dibayar</span><b>${rupiah(paid)}</b></div><div class="receipt-row receipt-total"><span>Kembalian</span><b style="color:var(--green)">${rupiah(paid-grand)}</b></div>`;
+ $("receiptModal").classList.add("show");hideNotice();
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("closeReceipt").addEventListener("click",()=>{$("receiptModal").classList.remove("show")});
+$("printReceipt").addEventListener("click",()=>window.print());
+$("receiptModal").addEventListener("click",e=>{if(e.target===$("receiptModal"))$("receiptModal").classList.remove("show")});
+$("catalog").innerHTML=menus.map(m=>`<div class="catalog-card"><div class="food-icon">${m.icon}</div><div><h3>${m.name}</h3><p>${m.category}</p><strong>${rupiah(m.price)}</strong></div></div>`).join("");
+$("statMenu").textContent=menus.length;
+renderMenus();renderCart();
+</script>
+</body>
+</html>
